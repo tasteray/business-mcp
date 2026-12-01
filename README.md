@@ -15,7 +15,22 @@ When `TASTERAY_API_KEY` is omitted, `recommend_catalog_items`, `explain_catalog_
 
 Set `TASTERAY_API_KEY` (get a free key with 1,000 requests/month at [api.tasteray.com/generate-key](https://api.tasteray.com/generate-key)) to switch automatically to authenticated `/v1/*` endpoints with full count, grounding, and usage reporting.
 
-### Claude Code
+### Option 1: Hosted Remote Streamable-HTTP (Recommended — Zero Install)
+
+Official MCP Registry name: `com.tasteray/business-mcp` · Endpoint: `https://api.tasteray.com/mcp` (`2025-03-26` Streamable-HTTP, stateless).
+
+```bash
+# Claude Code (keyless demo mode)
+claude mcp add --transport http tasteray-business https://api.tasteray.com/mcp
+
+# Claude Code (authenticated with your TasteRay Business API key)
+claude mcp add --transport http tasteray-business https://api.tasteray.com/mcp \
+  --header "X-API-Key: reco_live_..."
+```
+
+### Option 2: Local `stdio` via GitHub (`npx`)
+
+#### Claude Code
 
 ```bash
 claude mcp add tasteray-business -- npx -y github:tasteray/business-mcp
@@ -27,7 +42,7 @@ With an API key:
 claude mcp add -e TASTERAY_API_KEY=reco_live_... tasteray-business -- npx -y github:tasteray/business-mcp
 ```
 
-### Cursor / Claude Desktop / Windsurf (`mcp.json`)
+#### Cursor / Claude Desktop / Windsurf (`mcp.json`)
 
 ```json
 {
@@ -74,6 +89,8 @@ args = ["-y", "github:tasteray/business-mcp"]
 
 ## Related Resources
 
+- **Agent Skills (`SKILL.md`):** [api.tasteray.com/SKILL.md](https://api.tasteray.com/SKILL.md) · [forme.tasteray.com/SKILL.md](https://forme.tasteray.com/SKILL.md)
+- **AI Catalogs:** [api.tasteray.com/.well-known/ai-catalog.json](https://api.tasteray.com/.well-known/ai-catalog.json) · [forme.tasteray.com/.well-known/ai-catalog.json](https://forme.tasteray.com/.well-known/ai-catalog.json)
 - **API Docs (HTML / Markdown):** [api.tasteray.com/docs](https://api.tasteray.com/docs) · [api.tasteray.com/docs.md](https://api.tasteray.com/docs.md) · [api.tasteray.com/ai-assistant-guide.md](https://api.tasteray.com/ai-assistant-guide.md)
 - **Starter Examples & Cold-Start Benchmark:** [github.com/tasteray/business-api-examples](https://github.com/tasteray/business-api-examples)
 - **ForMe Widget:** [forme.tasteray.com](https://forme.tasteray.com) · [forme.tasteray.com/install](https://forme.tasteray.com/install)
