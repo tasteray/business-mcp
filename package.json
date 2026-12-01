@@ -38,7 +38,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "build": "bun build src/index.ts --target=node --format=esm --outfile=dist/index.js --banner='#!/usr/bin/env node' && chmod +x dist/index.js",
+    "build": "bun build src/index.ts --target=node --format=esm --minify --outfile=dist/index.js --banner='#!/usr/bin/env node' && chmod +x dist/index.js",
     "check": "tsc --noEmit",
     "lint": "oxlint src tests",
     "test": "bun test",
