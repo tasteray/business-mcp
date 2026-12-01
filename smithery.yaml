@@ -1,0 +1,23 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      tasterayApiKey:
+        type: string
+        title: TasteRay API Key
+        description: Optional TasteRay Business Recommendation API key (reco_live_...). Leave blank to use keyless demo endpoints.
+      tasterayApiBaseUrl:
+        type: string
+        title: TasteRay API Base URL
+        default: https://api.tasteray.com
+        description: Override the API base URL.
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['dist/index.js'],
+      env: {
+        ...(config.tasterayApiKey ? { TASTERAY_API_KEY: config.tasterayApiKey } : {}),
+        ...(config.tasterayApiBaseUrl ? { TASTERAY_API_BASE_URL: config.tasterayApiBaseUrl } : {}),
+      },
+    })
