@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.tasteray/business-mcp",
-  "title": "TasteRay Business — Recommendation API & ForMe MCP Server",
-  "description": "MCP server for TasteRay Business Recommendation API (api.tasteray.com) and ForMe PDP verdict widget (forme.tasteray.com). Rank catalog items with written explanations, generate fit verdicts, and output Shopify/WooCommerce/HTML widget embeds.",
+  "title": "TasteRay Business - Recommendation API & ForMe MCP Server",
+  "description": "MCP server for TasteRay Business - Recommendation API (api.tasteray.com) and ForMe PDP verdict widget (forme.tasteray.com). Rank catalog items with written explanations, generate fit verdicts, and output Shopify/WooCommerce/HTML widget embeds.",
   "websiteUrl": "https://api.tasteray.com",
   "repository": {
     "url": "https://github.com/tasteray/business-mcp",
@@ -20,7 +20,7 @@
       "environmentVariables": [
         {
           "name": "TASTERAY_API_KEY",
-          "description": "Optional TasteRay Business Recommendation API key (reco_live_...). When omitted, tools automatically use the keyless demo endpoints on api.tasteray.com.",
+          "description": "Optional TasteRay Business - Recommendation API key (reco_live_...). When omitted, tools automatically use the keyless demo endpoints on api.tasteray.com.",
           "isRequired": false,
           "isSecret": true
         },

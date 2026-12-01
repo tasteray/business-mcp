@@ -1,8 +1,8 @@
-# TasteRay Business — Recommendation API & ForMe MCP Server (`@tasteray/business-mcp`)
+# TasteRay Business - Recommendation API & ForMe MCP Server (`@tasteray/business-mcp`)
 
 Official Model Context Protocol (MCP) server for **TasteRay Business**:
 
-- **TasteRay Business Recommendation API** ([api.tasteray.com](https://api.tasteray.com)) — stateless, cold-start catalog ranking and explainable item recommendations for any vertical (`streaming`, `ecommerce`, `books`, `games`, `travel`, `food`, `custom`).
+- **TasteRay Business - Recommendation API** ([api.tasteray.com](https://api.tasteray.com)) — stateless, cold-start catalog ranking and explainable item recommendations for any vertical (`streaming`, `ecommerce`, `books`, `games`, `travel`, `food`, `custom`).
 - **TasteRay ForMe Widget** ([forme.tasteray.com](https://forme.tasteray.com)) — drop-in `"Is this for me?"` product-page verdict widget (`~16 KB` gzipped, Shadow DOM, free up to 1,000 checks/domain/month).
 
 > **B2B vs. Consumer MCP:** This package (`@tasteray/business-mcp`) is built for **developers, merchants, and catalog operators** integrating TasteRay Business APIs or the ForMe widget into their products and coding workflows. The unscoped consumer package name `@tasteray/mcp` (`tasteray/mcp`) is reserved for the future personal **TasteRay: Your Culture & Entertainment Guide** consumer server.

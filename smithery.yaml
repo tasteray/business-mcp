@@ -6,7 +6,7 @@ startCommand:
       tasterayApiKey:
         type: string
         title: TasteRay API Key
-        description: Optional TasteRay Business Recommendation API key (reco_live_...). Leave blank to use keyless demo endpoints.
+        description: Optional TasteRay Business - Recommendation API key (reco_live_...). Leave blank to use keyless demo endpoints.
       tasterayApiBaseUrl:
         type: string
         title: TasteRay API Base URL

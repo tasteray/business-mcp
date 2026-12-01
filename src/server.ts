@@ -5,7 +5,7 @@ import type { TasteRayClientConfig } from './api-client.js';
 import { generateForMeSnippet } from './forme-snippet.js';
 
 export const SERVER_NAME = 'tasteray-business-mcp';
-export const SERVER_TITLE = 'TasteRay Business — Recommendation API & ForMe MCP Server';
+export const SERVER_TITLE = 'TasteRay Business - Recommendation API & ForMe MCP Server';
 export const SERVER_VERSION = '0.1.0';
 
 const JsonPrimitiveSchema = z.union([z.string(), z.number(), z.boolean(), z.null()]);
@@ -82,7 +82,7 @@ export function createTasteRayBusinessServer(config: TasteRayClientConfig = {}):
     {
       title: 'Recommend or Rank Catalog Items',
       description:
-        'Calls TasteRay Business Recommendation API (POST /v1/recommend with TASTERAY_API_KEY, or keyless POST /v1/demo/recommend without a key). Ranks supplied candidate catalog items or generates cold-start recommendations for any vertical, each with a written explanation (why_match, key_factors, potential_concerns) and confidence score.',
+        'Calls TasteRay Business - Recommendation API (POST /v1/recommend with TASTERAY_API_KEY, or keyless POST /v1/demo/recommend without a key). Ranks supplied candidate catalog items or generates cold-start recommendations for any vertical, each with a written explanation (why_match, key_factors, potential_concerns) and confidence score.',
       inputSchema: {
         vertical: z
           .string()
@@ -182,7 +182,7 @@ export function createTasteRayBusinessServer(config: TasteRayClientConfig = {}):
     {
       title: 'Explain Fit for a Single Catalog Item',
       description:
-        'Calls TasteRay Business Recommendation API (POST /v1/explain with TASTERAY_API_KEY, or keyless POST /v1/demo/explain). Returns a deep explanation (summary, taste_alignment, constraint_satisfaction, unique_factors, potential_concerns, alternatives) for why one specific item does or does not fit a buyer or viewer.',
+        'Calls TasteRay Business - Recommendation API (POST /v1/explain with TASTERAY_API_KEY, or keyless POST /v1/demo/explain). Returns a deep explanation (summary, taste_alignment, constraint_satisfaction, unique_factors, potential_concerns, alternatives) for why one specific item does or does not fit a buyer or viewer.',
       inputSchema: {
         vertical: z.string().min(1).describe('Domain/vertical noun, e.g. "movies", "headphones", "books".'),
         item_name: z.string().min(1).describe('Item or product title to evaluate.'),
@@ -349,7 +349,7 @@ export function createTasteRayBusinessServer(config: TasteRayClientConfig = {}):
     'tasteray-business-api-docs',
     'tasteray-business://docs/api',
     {
-      title: 'TasteRay Business Recommendation API Reference (Markdown)',
+      title: 'TasteRay Business - Recommendation API Reference (Markdown)',
       description: 'Live Markdown API documentation fetched from https://api.tasteray.com/docs.md.',
       mimeType: 'text/markdown',
     },

@@ -84,7 +84,7 @@ export class TasteRayBusinessClient {
             code: 'MISSING_API_KEY',
             message: 'TASTERAY_API_KEY is not set in the MCP server environment.',
             suggestion:
-              'Generate a free TasteRay Business Recommendation API key (1,000 requests/month) at https://api.tasteray.com/generate-key and set TASTERAY_API_KEY in your MCP client config. Keyless demo calls work without a key on recommend_catalog_items, explain_catalog_item, and discover_catalog_rows.',
+              'Generate a free TasteRay Business - Recommendation API key (1,000 requests/month) at https://api.tasteray.com/generate-key and set TASTERAY_API_KEY in your MCP client config. Keyless demo calls work without a key on recommend_catalog_items, explain_catalog_item, and discover_catalog_rows.',
           },
         },
       };
@@ -111,7 +111,7 @@ export class TasteRayBusinessClient {
     }
 
     return target === 'api'
-      ? 'TasteRay Business Recommendation API docs: https://api.tasteray.com/docs (Markdown: https://api.tasteray.com/docs.md)'
+      ? 'TasteRay Business - Recommendation API docs: https://api.tasteray.com/docs (Markdown: https://api.tasteray.com/docs.md)'
       : 'TasteRay ForMe widget install docs: https://forme.tasteray.com/install (llms.txt: https://forme.tasteray.com/llms.txt)';
   }
 
