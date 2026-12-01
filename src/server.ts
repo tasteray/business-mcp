@@ -11,7 +11,7 @@ export const SERVER_VERSION = '0.2.0';
 export const SERVER_INSTRUCTIONS = [
   'TasteRay Business - Recommendation API MCP server (https://api.tasteray.com/mcp): ranks candidate catalog items or generates cold-start picks with written explanations (why_match, key_factors, potential_concerns), evaluates single-item fit, builds mood discovery rows strictly from a supplied catalog, checks API quota, and generates TasteRay ForMe PDP verdict widget embed snippets.',
   'Use when a shopper, viewer, or developer asks to rank products/movies/books/games by taste and constraints, explain whether one specific item fits a profile, curate a themed catalog shelf, or embed the ForMe widget. Call `recommend_catalog_items` for multi-item ranking, `explain_catalog_item` for a single item, `discover_catalog_rows` for strict catalog-only mood shelves, and `generate_forme_widget_snippet` for embed code.',
-  'Do not use to place e-commerce orders, mutate inventory, process payments, or stream media files. Set `TASTERAY_API_KEY` for authenticated `/v1/*` endpoints (up to 10 items), or omit auth for free keyless `/v1/demo/*` calls (clamped to 3 recommendations).',
+  'Do not use to place e-commerce orders, mutate inventory, process payments, or stream media files. Set `TASTERAY_API_KEY` for authenticated `/v1/*` endpoints (up to 10 returned recommendations), or omit auth for free keyless `/v1/demo/*` calls (clamped to 3 returned recommendations).',
 ].join('\n\n');
 
 const READ_ONLY_OPEN_WORLD = {
@@ -107,7 +107,7 @@ export function createTasteRayBusinessServer(config: TasteRayClientConfig = {}):
     {
       title: 'Recommend or Rank Catalog Items',
       description:
-        'Rank candidate catalog items or generate cold-start recommendations for any vertical (movies, books, games, products, travel), returning written fit explanations (`why_match`, `key_factors`, `potential_concerns`) and confidence scores. Uses authenticated `/v1/recommend` with an API key or keyless `/v1/demo/recommend` (max 3 items) without one; use `explain_catalog_item` to evaluate a single item instead.',
+        'Rank candidate catalog items or generate cold-start recommendations for any vertical (movies, books, games, products, travel), returning written fit explanations (`why_match`, `key_factors`, `potential_concerns`) and confidence scores. Uses authenticated `/v1/recommend` with an API key or keyless `/v1/demo/recommend` (max 3 returned recommendations) without one; use `explain_catalog_item` to evaluate a single item instead.',
       annotations: READ_ONLY_OPEN_WORLD,
       inputSchema: {
         vertical: z
@@ -409,6 +409,7 @@ export function createTasteRayBusinessServer(config: TasteRayClientConfig = {}):
         url: z
           .string()
           .url()
+          .refine((value) => new URL(value).protocol === 'https:', 'Must be an HTTPS URL.')
           .optional()
           .describe('Optional canonical HTTPS URL of the product or title detail page.'),
         target: z
