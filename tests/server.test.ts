@@ -115,6 +115,7 @@ describe('compiled dist/index.js stdio MCP server', () => {
 
     try {
       await client.connect(transport);
+      expect(client.getInstructions()).toContain('Do not use');
       const tools = await client.listTools();
       const toolNames = tools.tools.map((t) => t.name).sort();
       expect(toolNames).toEqual([
@@ -124,6 +125,15 @@ describe('compiled dist/index.js stdio MCP server', () => {
         'get_api_usage',
         'recommend_catalog_items',
       ]);
+      const openWorld = new Set(['recommend_catalog_items', 'explain_catalog_item']);
+      for (const t of tools.tools) {
+        expect(t.annotations).toEqual({
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: openWorld.has(t.name),
+        });
+      }
 
       const resources = await client.listResources();
       expect(resources.resources.map((r) => r.uri).sort()).toEqual([
