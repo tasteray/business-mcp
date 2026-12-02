@@ -6,7 +6,7 @@ import { generateForMeSnippet } from './forme-snippet.js';
 
 export const SERVER_NAME = 'tasteray-business-mcp';
 export const SERVER_TITLE = 'TasteRay Business - Recommendation API & ForMe MCP Server';
-export const SERVER_VERSION = '0.2.0';
+export const SERVER_VERSION = '0.2.1';
 
 export const SERVER_INSTRUCTIONS = [
   'TasteRay Business - Recommendation API MCP server (https://api.tasteray.com/mcp): ranks candidate catalog items or generates cold-start picks with written explanations (why_match, key_factors, potential_concerns), evaluates single-item fit, builds mood discovery rows strictly from a supplied catalog, checks API quota, and generates TasteRay ForMe PDP verdict widget embed snippets.',

@@ -1,6 +1,6 @@
 {
   "name": "@tasteray/business-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "MCP server for TasteRay Business - Recommendation API (api.tasteray.com) and ForMe PDP verdict widget (forme.tasteray.com).",
   "license": "MIT",
   "type": "module",
