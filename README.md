@@ -3,7 +3,7 @@
 Official Model Context Protocol (MCP) server for **TasteRay Business**:
 
 - **TasteRay Business - Recommendation API** ([api.tasteray.com](https://api.tasteray.com)) — sub-300ms `Ray Instant` reranking (`POST /v1/choose`), 500–1M+ SKU `Catalog Grounding` (`/v1/catalogs/*`), cold-start explainable recommendations (`POST /v1/recommend`, `POST /v1/explain`), and server-to-server CPS/holdout outcome telemetry (`POST /v1/outcomes`) for any vertical (`streaming`, `ecommerce`, `books`, `games`, `travel`, `food`, `custom`).
-- **TasteRay ForMe Widget** ([forme.tasteray.com](https://forme.tasteray.com)) — drop-in `"Is this for me?"` product-page verdict widget (`~16 KB` gzipped, Shadow DOM, `$0` Co-branded with optional 50/50 affiliate CPS split for 100k+ monthly visit publishers; `1 credit / session` White-Label on Growth/Scale/Enterprise).
+- **TasteRay ForMe Widget** ([forme.tasteray.com](https://forme.tasteray.com)) — drop-in `"Is this for me?"` product-page verdict widget (`~16 KB` gzipped, sandboxed iframe & scoped CSS, `$0` Co-branded with optional 50/50 affiliate CPS split for 100k+ monthly visit publishers; `1 credit / session` White-Label on Growth/Scale/Enterprise).
 
 > **B2B vs. Consumer MCP:** This package (`@tasteray/business-mcp`) is built for **developers, merchants, and catalog operators** integrating TasteRay Business APIs or the ForMe widget into their products and coding workflows. The unscoped consumer package name `@tasteray/mcp` (`tasteray/mcp`) is reserved for the future personal **TasteRay: Your Culture & Entertainment Guide** consumer server.
 
@@ -33,13 +33,13 @@ claude mcp add --transport http tasteray-business https://api.tasteray.com/mcp \
 #### Claude Code
 
 ```bash
-claude mcp add tasteray-business -- npx -y @tasteray/business-mcp
+claude mcp add tasteray-business -- npx -y github:tasteray/business-mcp
 ```
 
-With an API key (or directly from GitHub via `npx -y github:tasteray/business-mcp`):
+With an API key:
 
 ```bash
-claude mcp add -e TASTERAY_API_KEY=reco_live_... tasteray-business -- npx -y @tasteray/business-mcp
+claude mcp add -e TASTERAY_API_KEY=reco_live_... tasteray-business -- npx -y github:tasteray/business-mcp
 ```
 
 #### Cursor / Claude Desktop / Windsurf (`mcp.json`)
@@ -49,7 +49,7 @@ claude mcp add -e TASTERAY_API_KEY=reco_live_... tasteray-business -- npx -y @ta
   "mcpServers": {
     "tasteray-business": {
       "command": "npx",
-      "args": ["-y", "@tasteray/business-mcp"],
+      "args": ["-y", "github:tasteray/business-mcp"],
       "env": {
         "TASTERAY_API_KEY": ""
       }
@@ -63,7 +63,7 @@ claude mcp add -e TASTERAY_API_KEY=reco_live_... tasteray-business -- npx -y @ta
 ```toml
 [mcp_servers.tasteray-business]
 command = "npx"
-args = ["-y", "@tasteray/business-mcp"]
+args = ["-y", "github:tasteray/business-mcp"]
 ```
 
 ---
