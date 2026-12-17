@@ -95,6 +95,32 @@ describe('TasteRayBusinessClient', () => {
     expect(res.rateLimit.remaining).toBe('4');
   });
 
+  test('routes choose() to /v1/demo/choose without key and /v1/choose with key', async () => {
+    const seenUrls: Array<string> = [];
+    const mockFetch = (async (input: RequestInfo | URL) => {
+      seenUrls.push(String(input));
+      return new Response(
+        JSON.stringify({
+          results: [],
+          summary: { evaluated_count: 0, returned_count: 0, good_picks_count: 0, delight_picks_count: 0 },
+          meta: { request_id: 'req_choose' },
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    }) as typeof fetch;
+
+    const demoClient = new TasteRayBusinessClient({ fetchImpl: mockFetch });
+    const liveClient = new TasteRayBusinessClient({ apiKey: 'reco_live_testkey', fetchImpl: mockFetch });
+
+    await demoClient.choose({ vertical: 'games', catalog_id: 'demo-games-catalog', context: { preferences: ['roguelite'] } });
+    await liveClient.choose({ vertical: 'games', catalog_id: 'partner-games', context: { preferences: ['roguelite'] } });
+
+    expect(seenUrls).toEqual([
+      'https://api.tasteray.com/v1/demo/choose',
+      'https://api.tasteray.com/v1/choose',
+    ]);
+  });
+
   test('returns helpful instructions on usage() without API key', async () => {
     const client = new TasteRayBusinessClient();
     const res = await client.usage();
@@ -104,7 +130,7 @@ describe('TasteRayBusinessClient', () => {
 });
 
 describe('compiled dist/index.js stdio MCP server', () => {
-  test('lists all 5 tools, 2 resources, and executes generate_forme_widget_snippet over stdio', async () => {
+  test('lists all 6 tools, 2 resources, and executes generate_forme_widget_snippet over stdio', async () => {
     const distPath = resolve(import.meta.dir, '../dist/index.js');
     const transport = new StdioClientTransport({
       command: 'node',
@@ -119,6 +145,7 @@ describe('compiled dist/index.js stdio MCP server', () => {
       const tools = await client.listTools();
       const toolNames = tools.tools.map((t) => t.name).sort();
       expect(toolNames).toEqual([
+        'choose_catalog_items',
         'discover_catalog_rows',
         'explain_catalog_item',
         'generate_forme_widget_snippet',
