@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.tasteray/business-mcp",
   "title": "TasteRay Business - Recommendation API & ForMe MCP Server",
-  "description": "Sub-300ms /v1/choose reranker, 100k–1M+ SKU Catalog Grounding, explainable Recommendation API & ForMe PDP widget MCP server.",
+  "description": "Sub-300ms /v1/choose reranker, 500–1M+ SKU Catalog Grounding, explainable Recommendation API & ForMe PDP widget MCP server.",
   "websiteUrl": "https://api.tasteray.com",
   "repository": {
     "url": "https://github.com/tasteray/business-mcp",
     "source": "github"
   },
-  "version": "0.3.0",
+  "version": "0.4.0",
   "remotes": [
     {
       "type": "streamable-http",
