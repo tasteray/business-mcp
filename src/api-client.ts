@@ -56,6 +56,12 @@ export class TasteRayBusinessClient {
     return this.apiKey !== undefined;
   }
 
+  async choose(payload: Record<string, unknown>): Promise<ApiResult> {
+    const mode = this.hasApiKey ? 'authenticated' : 'demo';
+    const path = mode === 'authenticated' ? '/v1/choose' : '/v1/demo/choose';
+    return this.requestJson('POST', path, mode, payload);
+  }
+
   async recommend(payload: Record<string, unknown>): Promise<ApiResult> {
     const mode = this.hasApiKey ? 'authenticated' : 'demo';
     const path = mode === 'authenticated' ? '/v1/recommend' : '/v1/demo/recommend';
@@ -84,7 +90,7 @@ export class TasteRayBusinessClient {
             code: 'MISSING_API_KEY',
             message: 'TASTERAY_API_KEY is not set in the MCP server environment.',
             suggestion:
-              'Generate a free TasteRay Business - Recommendation API key (1,000 requests/month) at https://api.tasteray.com/generate-key and set TASTERAY_API_KEY in your MCP client config. Keyless demo calls work without a key on recommend_catalog_items, explain_catalog_item, and discover_catalog_rows.',
+              'Generate a free TasteRay Business - Recommendation API key (1,000 credits/month, 500 synced SKUs) at https://api.tasteray.com/generate-key and set TASTERAY_API_KEY in your MCP client config. Keyless demo calls work without a key on choose_catalog_items, recommend_catalog_items, explain_catalog_item, and discover_catalog_rows.',
           },
         },
       };
@@ -124,7 +130,7 @@ export class TasteRayBusinessClient {
     const endpoint = `${this.apiBaseUrl}${path}`;
     const headers: Record<string, string> = {
       Accept: 'application/json',
-      'User-Agent': '@tasteray/business-mcp/0.1.0',
+      'User-Agent': '@tasteray/business-mcp/0.3.0',
     };
     if (body !== undefined) {
       headers['Content-Type'] = 'application/json';
