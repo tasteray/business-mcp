@@ -1,4 +1,5 @@
 export type ForMeSnippetTarget = 'html' | 'shopify-liquid' | 'woocommerce-php' | 'react';
+export type ForMeSnippetTargetInput = ForMeSnippetTarget | 'shopify' | 'woocommerce';
 
 export interface ForMeSnippetInput {
   title: string;
@@ -7,7 +8,7 @@ export interface ForMeSnippetInput {
   lang?: 'en' | 'pl';
   year?: string;
   url?: string;
-  target: ForMeSnippetTarget;
+  target: ForMeSnippetTargetInput;
 }
 
 export interface ForMeSnippetOutput {
@@ -27,8 +28,22 @@ function escapeHtmlAttr(value: string): string {
     .replaceAll('>', '&gt;');
 }
 
+function escapeLiquidAttr(value: string): string {
+  return escapeHtmlAttr(value).replaceAll('{', '&#123;').replaceAll('}', '&#125;');
+}
+
 function escapeJsString(value: string): string {
-  return value.replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', ' ');
+  return value
+    .replaceAll('\\', '\\\\')
+    .replaceAll("'", "\\'")
+    .replaceAll('\r', '')
+    .replaceAll('\n', ' ');
+}
+
+function normalizeForMeTarget(target: ForMeSnippetTargetInput): ForMeSnippetTarget {
+  if (target === 'shopify') return 'shopify-liquid';
+  if (target === 'woocommerce') return 'woocommerce-php';
+  return target;
 }
 
 export function generateForMeSnippet(input: ForMeSnippetInput): ForMeSnippetOutput {
@@ -38,10 +53,11 @@ export function generateForMeSnippet(input: ForMeSnippetInput): ForMeSnippetOutp
   const lang = input.lang ?? 'en';
   const year = input.year?.trim();
   const url = input.url?.trim();
+  const target = normalizeForMeTarget(input.target);
 
   const notes: Array<string> = [
     'Script loads asynchronously (~16 KB gzipped, Shadow DOM isolated) from https://forme.tasteray.com/widget.js.',
-    'Free tier includes up to 1,000 verdict checks per domain per month with no API key required.',
+    'Co-branded embed is $0 (no API key required; optional 50/50 affiliate CPS split for 100k+ monthly visit publishers). White-Label mode is 1 credit / session on Growth ($249/mo), Scale ($799/mo), and Enterprise (zero external TasteRay links, catalog-restricted fallback alternatives).',
     'data-tasteray-medium is required and accepts any non-empty value (e.g. product, book, movie, tv-series, computer-game, board-game).',
   ];
 
@@ -51,7 +67,7 @@ export function generateForMeSnippet(input: ForMeSnippetInput): ForMeSnippetOutp
     );
   }
 
-  if (input.target === 'shopify-liquid') {
+  if (target === 'shopify-liquid') {
     const snippet = `{%- comment -%}
   TasteRay ForMe — "Is this for me?" product-page verdict widget
   Paste in sections/main-product.liquid below the Add to Cart button.
@@ -61,15 +77,15 @@ export function generateForMeSnippet(input: ForMeSnippetInput): ForMeSnippetOutp
 <div
   data-tasteray-feature="for-me"
   data-tasteray-title="{{ product.title | escape }}"
-  data-tasteray-medium="${escapeHtmlAttr(medium)}"
+  data-tasteray-medium="${escapeLiquidAttr(medium)}"
   data-tasteray-description="{{ product.description | strip_html | truncate: 500 | escape }}"
   data-tasteray-url="{{ shop.url }}{{ product.url }}"
   data-tasteray-lang="${lang}"
 ></div>`;
-    return { target: input.target, scriptUrl: FORME_SCRIPT_URL, snippet, notes };
+    return { target, scriptUrl: FORME_SCRIPT_URL, snippet, notes };
   }
 
-  if (input.target === 'woocommerce-php') {
+  if (target === 'woocommerce-php') {
     const snippet = `<?php
 /**
  * TasteRay ForMe — "Is this for me?" WooCommerce product-page verdict widget
@@ -102,10 +118,10 @@ add_action('woocommerce_after_add_to_cart_button', function () {
         esc_attr('${lang}')
     );
 });`;
-    return { target: input.target, scriptUrl: FORME_SCRIPT_URL, snippet, notes };
+    return { target, scriptUrl: FORME_SCRIPT_URL, snippet, notes };
   }
 
-  if (input.target === 'react') {
+  if (target === 'react') {
     const snippet = `import { useEffect } from 'react';
 
 interface ForMeWidgetProps {
@@ -147,7 +163,7 @@ export function TasteRayForMeWidget({
     />
   );
 }`;
-    return { target: input.target, scriptUrl: FORME_SCRIPT_URL, snippet, notes };
+    return { target, scriptUrl: FORME_SCRIPT_URL, snippet, notes };
   }
 
   const attrs = [
