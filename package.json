@@ -40,16 +40,17 @@
   "scripts": {
     "build": "bun build src/index.ts --target=node --format=esm --minify --outfile=dist/index.js --banner='#!/usr/bin/env node' && chmod +x dist/index.js",
     "check": "tsc --noEmit",
-    "lint": "oxlint src tests",
+    "lint": "bun lint src tests",
     "test": "bun test",
-    "verify": "bun run lint && bun run check && bun run build && bun run test"
+    "verify": "bun run lint && bun run check && bun run build && bun run test",
+    "lint:fix": "bun lint --no-script --fix src tests"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.24.3",
-    "@types/bun": "^1.4.5",
+    "@types/bun": "1.5.0",
     "@types/node": "^22.10.0",
-    "oxlint": "^1.35.0",
     "typescript": "^5.9.2",
     "zod": "^3.25.0"
-  }
+  },
+  "packageManager": "bun@1.5.0"
 }
