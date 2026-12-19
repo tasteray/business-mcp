@@ -1,9 +1,14 @@
 name: Release npm package
 
+# npm Trusted Publishing (OIDC): npm trusts this repository and this file name, so there is no
+# token to store or rotate. Setup, once, on npmjs.com: package settings → Trusted Publisher →
+# GitHub Actions, tasteray/business-mcp, release-npm.yml. npm offers that page only for a package
+# that exists, so the very first version is published by hand.
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,6 +17,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -19,10 +25,12 @@ jobs:
           bun-version-file: .bun-version
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 24
+      # Trusted Publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@latest
+      - name: The tag names the version in package.json
+        if: github.ref_type == 'tag'
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: bun install --frozen-lockfile
       - run: bun run verify
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
