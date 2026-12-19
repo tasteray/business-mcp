@@ -43,7 +43,7 @@
     "lint": "bun lint src tests",
     "test": "bun test",
     "verify": "bun run lint && bun run check && bun run build && bun run test",
-    "lint:fix": "bun lint --fix src tests"
+    "lint:fix": "bun lint --no-script --fix src tests"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.24.3",
