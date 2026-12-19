@@ -205,7 +205,7 @@ export class TasteRayBusinessClient {
     });
 
     const rawText = await response.text();
-    let parsed: unknown = rawText;
+    let parsed: unknown;
     try {
       parsed = rawText.length > 0 ? JSON.parse(rawText) : {};
     } catch {
